@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI Booking Assistant | Chatbot Demo by Danish Imran</title>
+<meta name="description" content="Live demo of an AI booking chatbot for real estate, restaurants and clinics: answers FAQs, books appointments and saves every lead to a dashboard. Built by Danish Imran."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="chatbot.css"/>
+<style>
+:root{--bg:#0c0f1d;--card:#151a2e;--line:#252b45;--txt:#e8eaf3;--mut:#8f96b3;--pri:#7c5cff;--pri2:#a28bff;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(circle at 15% 0%,rgba(124,92,255,.22),transparent 40%),radial-gradient(circle at 90% 30%,rgba(52,211,153,.12),transparent 40%)}
+.ribbon{background:rgba(124,92,255,.18);color:#cfc4ff;text-align:center;font-size:12.5px;padding:7px 10px;border-bottom:1px solid var(--line)}
+header{padding:56px 5vw 30px;text-align:center;max-width:900px;margin:0 auto}
+.chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--mut);margin-bottom:22px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+h1 span{background:linear-gradient(90deg,var(--pri2),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mut);font-size:17px;line-height:1.6;max-width:640px;margin:0 auto}
+.switch{display:flex;gap:8px;justify-content:center;margin:30px 0 0;flex-wrap:wrap}
+.switch button{font:600 14px "Plus Jakarta Sans";padding:11px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;display:flex;gap:8px;align-items:center}
+.switch button.on{background:var(--pri);border-color:var(--pri)}
+.app{display:grid;grid-template-columns:280px minmax(320px,440px) 1fr;gap:22px;padding:30px 5vw 70px;max-width:1400px;margin:0 auto;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.steps{list-style:none;display:grid;gap:16px;counter-reset:s}
+.steps li{display:flex;gap:12px;font-size:14px;line-height:1.5;color:#c9cde0}
+.steps li:before{counter-increment:s;content:counter(s);width:26px;height:26px;flex:none;border-radius:8px;background:rgba(124,92,255,.2);color:var(--pri2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.try{margin-top:22px;display:grid;gap:8px}
+.try button{text-align:left;font:500 13.5px "Plus Jakarta Sans";padding:10px 12px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:#c9cde0;cursor:pointer}
+.try button:hover{border-color:var(--pri);color:#fff}
+.channels{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.channels span{font-size:12px;padding:5px 10px;border-radius:999px;background:#1d2340;color:var(--mut)}
+#chatHost .dc-panel{border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dash .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.kpi{background:#1b2140;border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;font-weight:800}
+.kpi span{font-size:12px;color:var(--mut)}
+.table{width:100%;border-collapse:collapse;font-size:13.5px}
+.table th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:8px 8px;border-bottom:1px solid var(--line)}
+.table td{padding:11px 8px;border-bottom:1px solid var(--line);color:#d7daea;vertical-align:top}
+.table tr.new td{animation:flash 2s ease}
+@keyframes flash{0%{background:rgba(52,211,153,.25)}100%{background:transparent}}
+.st{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--ok);white-space:nowrap}
+.st.w{background:rgba(250,204,21,.13);color:#facc15}
+.sync{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-top:14px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#1b2140;font-size:12.5px;color:var(--mut);line-height:1.5}
+.cta{text-align:center;padding:0 5vw 70px}
+.cta h2{font-size:clamp(26px,3vw,38px);font-weight:800;margin-bottom:10px}
+.cta p{color:var(--mut);margin-bottom:22px}
+.cta a{display:inline-block;background:var(--pri);color:#fff;padding:14px 24px;border-radius:12px;font-weight:700;text-decoration:none}
+footer{text-align:center;color:#5d6487;font-size:13px;padding:24px;border-top:1px solid var(--line)}
+@media(max-width:1100px){.app{grid-template-columns:1fr 1fr}.guide{grid-column:span 2;order:3}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.guide{grid-column:auto}.dash .kpis{grid-template-columns:repeat(3,1fr)}.table th:nth-child(4),.table td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Interactive demo by Danish Imran &middot; Businesses and data are fictional</div>
+<header>
+  <div class="chip"><i></i> Live demo: try it yourself</div>
+  <h1>An AI assistant that <span>books customers</span> while you sleep.</h1>
+  <p>Pick a business below and chat with its assistant. Ask questions, then book a viewing, table or appointment. Watch the lead land in the dashboard instantly.</p>
+  <div class="switch" id="switch">
+    <button class="on" data-b="estate">Real Estate</button>
+    <button data-b="cafe">Restaurant / Cafe</button>
+    <button data-b="clinic">Dental Clinic</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="panel guide">
+    <h3>How it works</h3>
+    <ol class="steps">
+      <li>Customer messages on your website, WhatsApp or Instagram.</li>
+      <li>The assistant answers from your prices, FAQs and policies.</li>
+      <li>It collects details and books the slot.</li>
+      <li>The lead is saved to your CRM or Google Sheet, and your team is notified.</li>
+    </ol>
+    <div class="try" id="try"></div>
+    <div class="channels"><span>Website</span><span>WhatsApp</span><span>Instagram</span><span>Messenger</span><span>Google Sheets</span><span>CRM</span></div>
+  </aside>
+
+  <div id="chatHost"></div>
+
+  <section class="panel dash">
+    <h3>Leads dashboard</h3>
+    <div class="kpis">
+      <div class="kpi"><b id="kChats">0</b><span>Chats today</span></div>
+      <div class="kpi"><b id="kLeads">3</b><span>Leads captured</span></div>
+      <div class="kpi"><b>&lt;2s</b><span>Reply time</span></div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Request</th><th>Status</th><th>Channel</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="sync"><i></i> Synced to Google Sheets &amp; CRM (demo)</div>
+    <div class="notice">Demo mode: replies come from a scripted knowledge base so the demo is free and instant. Client projects connect the same interface to an AI model (OpenAI / Claude), your real calendar and your CRM.</div>
+  </section>
+</main>
+
+<div class="cta">
+  <h2>Want one for your business?</h2>
+  <p>Website, WhatsApp and Instagram assistants, set up and trained on your business.</p>
+  <a href="https://www.fiverr.com/danishimran280" target="_blank" rel="noopener">Hire me on Fiverr</a>
+</div>
+<footer>Designed &amp; developed by Danish Imran &middot; AI chatbots, AI agents and business automation</footer>
+
+<script src="chatbot.js"></script>
+<script>
+const phone={key:"phone",q:"And your phone or WhatsApp number?",validate:v=>/[0-9]{7,}/.test(v.replace(/\D/g,"")),error:"That doesn't look like a phone number. Could you check it?"};
+const nameStep=q=>({key:"name",q,validate:v=>v.length>1});
+const BIZ={
+ estate:{cfg:{name:"Skyline Assistant",color:"#0b1426",accent:"#e6cf9f",
+   greeting:"Hi! I'm the Skyline Residences assistant. Ask me about prices, payment plans or locations, or book a property viewing.",
+   quick:["Book a viewing","Prices","Payment plans","Location"],
+   faqs:[{keys:["price","cost","how much","budget"],a:"Studios start at <b>$185k</b>, 2-beds from $410k, villas from $890k and the penthouse is $1.45M."},
+     {keys:["payment","installment","plan","down"],a:"<b>20% down</b>, then 36 interest-free monthly installments. Bank financing is available too."},
+     {keys:["location","where","area"],a:"We have properties in Downtown, Lakeside, Old Town and Green Hills."},
+     {keys:["hello","hi","salam","hey"],a:"Hello! How can I help?"}],
+   flow:{trigger:["book","viewing","visit"],cta:"Book a viewing",intro:"Great, let's book a viewing.",
+     steps:[{key:"interest",q:"Which property type?",options:["Apartment","Villa","Penthouse"]},{key:"day",q:"Which day suits you?",options:["Tomorrow","This weekend","Next week"]},nameStep("Your name, please?"),phone],
+     done:d=>`Done, <b>${esc(d.name)}</b>! ${d.interest} viewing requested for <b>${d.day.toLowerCase()}</b>. An advisor will confirm on WhatsApp.`}},
+  req:d=>`${d.interest} viewing, ${d.day}`,
+  tries:["How much is a 2 bedroom?","Do you have payment plans?","Book a viewing"],
+  seed:[["Ayesha K.","Villa viewing, Saturday","Confirmed","WhatsApp"],["Omar R.","Price list request","Follow-up","Instagram"],["Sara M.","Apartment viewing, Monday","Confirmed","Website"]]},
+ cafe:{cfg:{name:"Ember Assistant",color:"#2e1c13",accent:"#f6efe6",
+   greeting:"Hi! I'm the Ember & Bean assistant. I can share our menu and hours or book you a table.",
+   quick:["Book a table","Opening hours","Best sellers","Delivery"],
+   faqs:[{keys:["hour","open","close","timing"],a:"Open <b>Mon to Thu 8 am to 10 pm</b>, <b>Fri to Sun until 11 pm</b>."},
+     {keys:["best","popular","recommend"],a:"Try the <b>Oat Flat White</b>, <b>Spanish Latte</b> and our <b>Basque Cheesecake</b>."},
+     {keys:["deliver","pickup","order"],a:"Pickup is free and ready in 15 minutes; delivery is $2.50."},
+     {keys:["vegan","veg"],a:"Every coffee works with oat or almond milk, and we have several VEG dishes."},
+     {keys:["hello","hi","salam","hey"],a:"Hello! How can I help?"}],
+   flow:{trigger:["book","table","reserv"],cta:"Book a table",intro:"Lovely, let's get you a table.",
+     steps:[{key:"guests",q:"How many guests?",options:["2","4","6"]},{key:"time",q:"When would you like to come?",options:["Today 7 pm","Tomorrow 1 pm","Saturday 8 pm"]},nameStep("Name for the booking?"),phone],
+     done:d=>`All set, <b>${esc(d.name)}</b>! Table for <b>${d.guests}</b>, <b>${d.time}</b>. Confirmation is on its way.`}},
+  req:d=>`Table for ${d.guests}, ${d.time}`,
+  tries:["What time do you close on Friday?","Do you deliver?","Book a table for 4"],
+  seed:[["Bilal A.","Table for 4, Fri 8 pm","Confirmed","Website"],["Hina S.","Birthday for 12 guests","Follow-up","WhatsApp"],["Zain T.","Table for 2, today 7 pm","Confirmed","Instagram"]]},
+ clinic:{cfg:{name:"SmileCare Assistant",color:"#0e7490",accent:"#ffffff",
+   greeting:"Hello! I'm the SmileCare Dental assistant. I can answer questions about treatments and fees, or book an appointment.",
+   quick:["Book appointment","Fees","Teeth whitening","Emergency"],
+   faqs:[{keys:["fee","price","cost","charge"],a:"Consultation <b>$30</b>, scaling & polishing $60, whitening $180, root canal from $250."},
+     {keys:["whiten"],a:"In-clinic whitening takes about 60 minutes and costs <b>$180</b>, including a free follow-up check."},
+     {keys:["emergency","pain","urgent","broken"],a:"For severe pain, call us now. We keep <b>same-day emergency slots</b> every day."},
+     {keys:["hour","open","timing"],a:"Open <b>Mon to Sat, 10 am to 8 pm</b>."},
+     {keys:["insurance"],a:"We accept most major insurance plans. Bring your card to the visit."},
+     {keys:["hello","hi","salam","hey"],a:"Hello! How can I help?"}],
+   flow:{trigger:["book","appointment","checkup","check up","visit"],cta:"Book appointment",intro:"Sure, let's book your appointment.",
+     steps:[{key:"service",q:"What is the visit for?",options:["Check-up","Cleaning","Whitening","Tooth pain"]},{key:"time",q:"Preferred time?",options:["Tomorrow morning","Tomorrow evening","This Saturday"]},nameStep("Patient's full name?"),phone],
+     done:d=>`Booked, <b>${esc(d.name)}</b>! <b>${d.service}</b> appointment requested for <b>${d.time.toLowerCase()}</b>. You'll get a reminder on WhatsApp.`}},
+  req:d=>`${d.service}, ${d.time}`,
+  tries:["How much is teeth whitening?","I have tooth pain","Book appointment"],
+  seed:[["Fatima N.","Cleaning, Tue 11 am","Confirmed","Website"],["Ali H.","Root canal fee question","Follow-up","WhatsApp"],["Maria J.","Check-up, Thu 6 pm","Confirmed","Website"]]}
+};
+function esc(s){return String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}
+let cur="estate",chat,chats=0,leads=3;
+const rows=document.getElementById("rows");
+function row(r,isNew){const tr=document.createElement("tr");if(isNew)tr.className="new";
+  tr.innerHTML=`<td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><span class="st ${r[2]==="Confirmed"?"":"w"}">${r[2]}</span></td><td>${r[3]}</td>`;
+  rows.insertBefore(tr,rows.firstChild);}
+function load(b){
+  cur=b;const B=BIZ[b];
+  document.getElementById("chatHost").innerHTML="";
+  chat=DemoChat(Object.assign({},B.cfg,{inline:document.getElementById("chatHost")}));
+  rows.innerHTML="";B.seed.slice().reverse().forEach(r=>row(r));
+  document.getElementById("try").innerHTML='<h3 style="margin:0 0 4px">Try asking</h3>'+B.tries.map(t=>`<button>${t}</button>`).join("");
+  document.querySelectorAll("#try button").forEach(x=>x.onclick=()=>chat.ask(x.textContent));
+  document.querySelectorAll("#switch button").forEach(x=>x.classList.toggle("on",x.dataset.b===b));
+}
+document.getElementById("switch").onclick=e=>{const b=e.target.closest("button");if(b)load(b.dataset.b)};
+document.getElementById("chatHost").addEventListener("submit",()=>{chats||(chats=1);document.getElementById("kChats").textContent=chats},true);
+document.getElementById("chatHost").addEventListener("click",e=>{if(e.target.closest(".dc-quick button")&&!chats){chats=1;document.getElementById("kChats").textContent=1}});
+window.addEventListener("dc-lead",e=>{const d=e.detail;leads++;chats++;
+  document.getElementById("kLeads").textContent=leads;document.getElementById("kChats").textContent=chats;
+  row([d.name,BIZ[cur].req(d),"Confirmed","Website"],true);});
+load("estate");
+</script>
+</body>
+</html>
